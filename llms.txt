@@ -1,0 +1,23 @@
+# Disc-Tools Developers
+
+> API for Discord bots, scripts, and integrations: Link Cleaner (tracking-parameter removal), batch URL cleaning, Discord timestamp markup, and API status. Authenticated endpoints require a Bearer API key from the developer portal (active Disc-Tools Premium required).
+
+## Documentation
+
+- [API documentation](https://docs.disc-tools.de/): endpoints, examples (curl/JavaScript/Python), tracking rules, signed-URL handling, errors, and rate limits
+- [API documentation as Markdown](https://docs.disc-tools.de/documentation.md): same content in Markdown for LLMs and tools
+- [OpenAPI description](https://docs.disc-tools.de/openapi.json): machine-readable endpoint schemas
+
+## Endpoints
+
+- `POST https://developers.disc-tools.de/api/v1/link-cleaner` — clean one URL (Bearer API key)
+- `POST https://developers.disc-tools.de/api/v1/link-cleaner/batch` — clean 1-20 URLs (Bearer API key)
+- `POST https://developers.disc-tools.de/api/v1/discord/timestamp` — Discord timestamp markup (Bearer API key)
+- `GET https://developers.disc-tools.de/api/v1/status` — public status booleans (no key)
+
+## Optional
+
+- [Developer portal](https://developers.disc-tools.de/portal/): sign-in required; create API keys, playground, usage, request logs
+- [API changelog](https://developers.disc-tools.de/changelog/)
+- [API status page](https://developers.disc-tools.de/status/)
+- [Disc-Tools main site](https://disc-tools.de/)

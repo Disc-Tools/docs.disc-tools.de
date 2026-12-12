@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14151c">
+    <meta name="description" content="Disc-Tools API documentation: Link Cleaner, batch URL cleaning, Discord timestamp markup, and API status endpoints with curl, JavaScript, and Python examples.">
+    <link rel="canonical" href="https://docs.disc-tools.de/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Disc-Tools Developers">
+    <meta property="og:url" content="https://docs.disc-tools.de/">
+    <meta property="og:title" content="Disc-Tools API Documentation">
+    <meta property="og:description" content="Link Cleaner, batch URL cleaning, Discord timestamp markup, and API status endpoints with curl, JavaScript, and Python examples.">
+    <meta name="twitter:card" content="summary">
+    <link rel="alternate" type="text/markdown" href="https://docs.disc-tools.de/documentation.md" title="Disc-Tools API documentation (Markdown)">
+    <link rel="alternate" type="application/json" href="https://docs.disc-tools.de/openapi.json" title="Disc-Tools API OpenAPI description">
+    <link rel="icon" type="image/svg+xml" href="/static/assets/img/logo.svg">
+    <link rel="stylesheet" href="/static/assets/base.css">
+    <link rel="stylesheet" href="/static/assets/docs.css?v=3">
+    <title>API Documentation | Disc-Tools Developers</title>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Disc-Tools API Documentation","url":"https://docs.disc-tools.de/","about":"Disc-Tools API endpoints: Link Cleaner, batch Link Cleaner, Discord timestamp, and API status."}</script>
+</head>
+<body class="docs-body">
+    <header class="docs-header">
+        <div class="docs-header-row">
+            <button class="docs-menu-button" id="docs-menu-button" type="button" aria-expanded="false" aria-controls="docs-sidebar">Menu</button>
+            <a class="docs-brand" href="https://docs.disc-tools.de/" aria-label="Disc-Tools Docs home">
+                <img src="/static/assets/img/logo.svg" alt="" width="30" height="30">
+                <span>Disc-Tools <span>Docs</span></span>
+            </a>
+            <div class="docs-search">
+                <input id="docs-search-input" type="search" placeholder="Search docs…" aria-label="Search documentation">
+                <kbd aria-hidden="true">/</kbd>
+            </div>
+            <nav aria-label="Disc-Tools">
+                <a href="https://developers.disc-tools.de/">Developers</a>
+                <a href="https://developers.disc-tools.de/changelog/">Changelog</a>
+                <a href="https://developers.disc-tools.de/status/">Status</a>
+                <a class="docs-key-button" href="https://developers.disc-tools.de/portal/api-tokens/">Get API key</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="docs-shell">
+        <aside class="docs-sidebar" id="docs-sidebar">
+            <nav aria-label="Documentation">
+                <div data-docs-group="getting-started">
+                    <h2><button class="docs-group-toggle" type="button" aria-expanded="true" aria-controls="docs-group-getting-started">Getting started<svg class="docs-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+                    <div class="docs-group-body" id="docs-group-getting-started"><div class="docs-group-inner">
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#quickstart">Quickstart</a></li>
+                        <li><a href="#authentication">Authentication</a></li>
+                    </ul>
+                    </div></div>
+                </div>
+                <div data-docs-group="endpoints">
+                    <h2><button class="docs-group-toggle" type="button" aria-expanded="true" aria-controls="docs-group-endpoints">Endpoints<svg class="docs-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+                    <div class="docs-group-body" id="docs-group-endpoints"><div class="docs-group-inner">
+                    <ul>
+                        <li><a href="#link-cleaner"><span class="docs-method">POST</span>Link Cleaner</a></li>
+                        <li><a href="#link-cleaner-batch"><span class="docs-method">POST</span>Batch Link Cleaner</a></li>
+                        <li><a href="#discord-timestamp"><span class="docs-method">POST</span>Discord Timestamp</a></li>
+                        <li><a href="#api-status"><span class="docs-method docs-method-get">GET</span>API Status</a></li>
+                    </ul>
+                    </div></div>
+                </div>
+                <div data-docs-group="reference">
+                    <h2><button class="docs-group-toggle" type="button" aria-expanded="true" aria-controls="docs-group-reference">Reference<svg class="docs-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+                    <div class="docs-group-body" id="docs-group-reference"><div class="docs-group-inner">
+                    <ul>
+                        <li><a href="#errors">Errors</a></li>
+                        <li><a href="#rate-limits">Rate limits</a></li>
+                        <li><a href="#tracking-rules">Tracking rules</a></li>
+                        <li><a href="#signed-urls">Signed URLs</a></li>
+                    </ul>
+                    </div></div>
+                </div>
+                <div data-docs-group="resources">
+                    <h2><button class="docs-group-toggle" type="button" aria-expanded="true" aria-controls="docs-group-resources">Resources<svg class="docs-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+                    <div class="docs-group-body" id="docs-group-resources"><div class="docs-group-inner">
+                    <ul>
+                        <li><a href="https://docs.disc-tools.de/documentation.md">Markdown version</a></li>
+                        <li><a href="https://docs.disc-tools.de/openapi.json">OpenAPI description</a></li>
+                        <li><a href="/llms.txt">llms.txt</a></li>
+                        <li><a href="https://developers.disc-tools.de/portal/">Developer portal</a></li>
+                    </ul>
+                    </div></div>
+                </div>
+                <p class="docs-search-empty" id="docs-search-empty">No matching pages.</p>
+            </nav>
+        </aside>
+
+        <main class="docs-main">
+            <section id="overview" aria-labelledby="overview-title">
+                <h1 id="overview-title">Disc-Tools API</h1>
+                <p class="docs-lede">Use the Disc-Tools API from Discord bots, scripts, and integrations. Clean tracking parameters out of links, generate Discord timestamp markup, and check API status.</p>
+                <p>Base URL: <code>https://developers.disc-tools.de</code>. Authenticated endpoints need a Bearer API key created in the <a href="https://developers.disc-tools.de/portal/api-tokens/">developer portal</a> (active Disc-Tools Premium required). This page is also available as <a href="https://docs.disc-tools.de/documentation.md">Markdown</a>, with an <a href="https://docs.disc-tools.de/openapi.json">OpenAPI description</a> and <a href="/llms.txt">llms.txt</a> for tools and crawlers.</p>
+                <ul class="docs-cards">
+                    <li><a href="#link-cleaner"><strong><span class="docs-method">POST</span>Link Cleaner</strong><p>Remove tracking parameters from one URL.</p></a></li>
+                    <li><a href="#link-cleaner-batch"><strong><span class="docs-method">POST</span>Batch Link Cleaner</strong><p>Clean up to 20 URLs in one request.</p></a></li>
+                    <li><a href="#discord-timestamp"><strong><span class="docs-method">POST</span>Discord Timestamp</strong><p>Convert a date to Discord timestamp markup.</p></a></li>
+                    <li><a href="#api-status"><strong><span class="docs-method docs-method-get">GET</span>API Status</strong><p>Public login and Premium availability checks.</p></a></li>
+                </ul>
+            </section>
+
+            <section id="quickstart" aria-labelledby="quickstart-title">
+                <h2 id="quickstart-title">Quickstart</h2>
+                <span id="link-cleaner-quickstart"></span>
+                <ol>
+                    <li>Sign in to the developer portal and open <a href="https://developers.disc-tools.de/portal/api-tokens/">API tokens</a>.</li>
+                    <li>Create a token and copy it. The portal displays the full token only when you create it.</li>
+                    <li>Run the example in Bash and paste the token at the prompt.</li>
+                </ol>
+                <pre><code>read -rs -p 'API token: ' DISC_TOOLS_API_KEY; printf '\n'
+curl -sS -i https://developers.disc-tools.de/api/v1/link-cleaner \
+  -A 'DiscToolsExample/1.0' \
+  -H "Authorization: Bearer $DISC_TOOLS_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"url":"https://example.com/watch?v=42&amp;utm_source=discord"}'
+unset DISC_TOOLS_API_KEY</code></pre>
+                <p>Expect HTTP <code>200</code> and a JSON response whose <code>url</code> is <code>https://example.com/watch?v=42</code>. If you write your own client, set a descriptive <code>User-Agent</code> such as <code>MyDiscordBot/1.0</code>.</p>
+            </section>
+
+            <section id="authentication" aria-labelledby="authentication-title">
+                <h2 id="authentication-title">Authentication</h2>
+                <p>Send your API key as a Bearer token on every authenticated request:</p>
+                <pre><code>Authorization: Bearer $DISC_TOOLS_API_KEY</code></pre>
+                <p>Create keys in the <a href="https://developers.disc-tools.de/portal/api-tokens/">developer portal</a>. Creating keys requires an active Disc-Tools Premium subscription. The full token is shown only once, when you create it — store it in an environment variable such as <code>DISC_TOOLS_API_KEY</code> and never commit it to source control. If a key leaks, revoke it in the portal and create a new one. Keys can optionally be restricted to specific IP addresses.</p>
+                <p><code>GET /api/v1/status</code> is public and needs no key. A missing, revoked, or expired key — or an account without API access — returns HTTP <code>401</code>.</p>
+            </section>
+
+            <section id="link-cleaner" aria-labelledby="link-cleaner-title">
+                <h2 id="link-cleaner-title">Link Cleaner</h2>
+                <span id="post-api-v1-link-cleaner"></span>
+                <div class="docs-endpoint"><span class="docs-method">POST</span><code>/api/v1/link-cleaner</code><span class="docs-auth-note">Bearer API key</span></div>
+                <p>Remove tracking parameters from one absolute HTTP or HTTPS URL. The API processes the URL as text and never fetches the destination.</p>
+                <h3>Request body</h3>
+                <div class="docs-table-scroll" tabindex="0" role="region" aria-label="Link Cleaner parameters">
+                    <table class="docs-table">
+                        <thead><tr><th scope="col">Parameter</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>url</code></td><td>string</td><td>Yes</td><td>Absolute HTTP or HTTPS URL, up to 4,096 characters.</td></tr>
+                            <tr><td><code>recursive</code></td><td>boolean</td><td>No</td><td>Default <code>true</code>. Set <code>false</code> to clean only the outer URL instead of nested redirect destinations.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h3>Example</h3>
+                <div class="code-examples" data-example="link-cleaner"><pre><code>curl -sS https://developers.disc-tools.de/api/v1/link-cleaner \
+  -A 'MyDiscordBot/1.0' \
+  -H "Authorization: Bearer $DISC_TOOLS_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"url":"https://example.com/watch?v=42&amp;utm_source=discord"}'</code></pre></div>
+                <h3>Response</h3>
+                <p>Every successful response includes the final URL as a string in <code>url</code>. If cleaning would risk invalidating a signature, that string is the original URL. Invalid input returns HTTP <code>400</code> with an <code>error</code>. <code>stats.total</code> matches the number of distinct names in <code>removed</code>, and <code>stats.categories</code> adds up to that same total. <code>stats.occurrences</code> counts every removal, including repeated keys. <code>candidates</code> lists possible trackers that were kept, and <code>candidate_details</code> gives each candidate a name and category. The response also includes <code>request_id</code>.</p>
+                <p>The cleaner preserves fragments, recognized signed URLs and ambiguous identifiers such as <code>session_id</code>. Known redirect fields can contain HTTP or HTTPS destinations. The cleaner handles up to four layers of percent encoding and visits up to three nested destinations by default. Removal statistics include all visited levels.</p>
+            </section>
+
+            <section id="link-cleaner-batch" aria-labelledby="link-cleaner-batch-title">
+                <h2 id="link-cleaner-batch-title">Batch Link Cleaner</h2>
+                <span id="post-api-v1-link-cleaner-batch"></span>
+                <div class="docs-endpoint"><span class="docs-method">POST</span><code>/api/v1/link-cleaner/batch</code><span class="docs-auth-note">Bearer API key</span></div>
+                <p>Clean multiple URLs in one request and get a result for each URL in input order.</p>
+                <h3>Request body</h3>
+                <div class="docs-table-scroll" tabindex="0" role="region" aria-label="Batch Link Cleaner parameters">
+                    <table class="docs-table">
+                        <thead><tr><th scope="col">Parameter</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>urls</code></td><td>string[]</td><td>Yes</td><td>Between 1 and 20 absolute HTTP or HTTPS URLs. The JSON request body is limited to 10 KB.</td></tr>
+                            <tr><td><code>recursive</code></td><td>boolean</td><td>No</td><td>Default <code>true</code>. Set <code>false</code> to clean only the outer URLs.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h3>Example</h3>
+                <div class="code-examples" data-example="batch"><pre><code>curl -sS https://developers.disc-tools.de/api/v1/link-cleaner/batch \
+  -A 'MyDiscordBot/1.0' \
+  -H "Authorization: Bearer $DISC_TOOLS_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"urls":["https://example.com/?utm_source=discord","https://example.org/"]}'</code></pre></div>
+                <h3>Response</h3>
+                <p>A successful batch returns a <code>results</code> array in input order. Each item has a <code>status</code> and either <code>url</code> and <code>removed</code>, or an <code>error</code>.</p>
+            </section>
+
+            <section id="discord-timestamp" aria-labelledby="discord-timestamp-title">
+                <h2 id="discord-timestamp-title">Discord Timestamp</h2>
+                <span id="post-api-v1-discord-timestamp"></span>
+                <div class="docs-endpoint"><span class="docs-method">POST</span><code>/api/v1/discord/timestamp</code><span class="docs-auth-note">Bearer API key</span></div>
+                <p>Convert a UTC date and time or a Unix timestamp to Discord timestamp markup such as <code>&lt;t:1764612000:R&gt;</code>, which Discord renders in each reader's local timezone.</p>
+                <h3>Request body</h3>
+                <div class="docs-table-scroll" tabindex="0" role="region" aria-label="Discord Timestamp parameters">
+                    <table class="docs-table">
+                        <thead><tr><th scope="col">Parameter</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>datetime</code></td><td>string</td><td>One of</td><td>UTC date and time in ISO format, e.g. <code>2026-12-01T18:00:00Z</code>.</td></tr>
+                            <tr><td><code>timestamp</code></td><td>number</td><td>One of</td><td>Unix timestamp in seconds, as an alternative to <code>datetime</code>.</td></tr>
+                            <tr><td><code>style</code></td><td>string</td><td>No</td><td>One of <code>t</code>, <code>T</code>, <code>d</code>, <code>D</code>, <code>f</code>, <code>F</code>, or <code>R</code> (relative). Default <code>f</code>.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h3>Example</h3>
+                <div class="code-examples" data-example="timestamp"><pre><code>curl -sS https://developers.disc-tools.de/api/v1/discord/timestamp \
+  -A 'MyDiscordBot/1.0' \
+  -H "Authorization: Bearer $DISC_TOOLS_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"datetime":"2026-12-01T18:00:00Z","style":"R"}'</code></pre></div>
+                <h3>Response</h3>
+                <p>The response contains <code>timestamp</code>, <code>style</code>, <code>markup</code> for Discord, and <code>request_id</code>.</p>
+            </section>
+
+            <section id="api-status" aria-labelledby="api-status-title">
+                <h2 id="api-status-title">API Status</h2>
+                <span id="get-api-v1-status"></span>
+                <div class="docs-endpoint"><span class="docs-method docs-method-get">GET</span><code>/api/v1/status</code><span class="docs-auth-note">Public, no key</span></div>
+                <p>This public endpoint returns <code>login</code> and <code>premium</code> booleans for OAuth configuration and database query availability. See <a href="https://developers.disc-tools.de/status/">API Status</a> for the browser checks.</p>
+                <h3>Example</h3>
+                <div class="code-examples" data-example="status"><pre><code>curl -sS https://developers.disc-tools.de/api/v1/status \
+  -A 'MyDiscordBot/1.0'</code></pre></div>
+            </section>
+
+            <section id="errors" aria-labelledby="errors-title">
+                <h2 id="errors-title">Errors</h2>
+                <p>Errors return a JSON body with an <code>error</code> message and, where available, a <code>request_id</code> you can quote when asking for support.</p>
+                <div class="docs-table-scroll" tabindex="0" role="region" aria-label="Error codes">
+                    <table class="docs-table">
+                        <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">What to do</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>400</code></td><td>Invalid input</td><td>Check that the JSON contains an absolute HTTP or HTTPS URL (or a valid date for timestamps).</td></tr>
+                            <tr><td><code>401</code></td><td>Missing or invalid API key</td><td>Check the Bearer token and confirm your account still has API access. Create a new token if the old one was revoked.</td></tr>
+                            <tr><td><code>429</code></td><td>Rate limited</td><td>Wait for the number of seconds in the <code>Retry-After</code> header before retrying. See <a href="#rate-limits">Rate limits</a>.</td></tr>
+                            <tr><td><code>503</code></td><td>Temporarily unavailable</td><td>Try again after a short delay.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="rate-limits" aria-labelledby="rate-limits-title">
+                <h2 id="rate-limits-title">Rate limits</h2>
+                <p>Each API token can make up to <strong>60 requests in 60 seconds</strong> and up to <strong>11 requests in 2 seconds</strong>, shared across authenticated endpoints. Exceeding either limit triggers a cooldown and returns HTTP <code>429</code> with a <code>Retry-After</code> header. Repeated violations within 24 hours can extend the cooldown and temporarily block all keys on your account. Check your <a href="https://developers.disc-tools.de/account/api-access/">API access page</a> for warnings and active restrictions, and your <a href="https://developers.disc-tools.de/portal/usage/">usage</a> in the portal.</p>
+            </section>
+
+            <section id="tracking-rules" aria-labelledby="tracking-rules-title">
+                <h2 id="tracking-rules-title">Tracking rules</h2>
+                <p>The Link Cleaner removes known tracking parameters while keeping parameters a link needs to work:</p>
+                <ul>
+                    <li><strong>Campaigns and ads</strong> — <code>utm_*</code> and platform-specific parameters such as <code>gclid</code>, <code>gad_source</code>, <code>fbclid</code>, <code>ttclid</code>, <code>msclkid</code>, <code>twclid</code>, and <code>li_fat_id</code>.</li>
+                    <li><strong>Email, affiliate and analytics</strong> — identifiers such as <code>mc_cid</code>, <code>_hsmi</code>, <code>mkt_tok</code>, <code>irclickid</code>, and <code>mtm_campaign</code>.</li>
+                    <li><strong>Site-specific sharing</strong> — parameters such as YouTube <code>si</code>, TikTok <code>sender_device</code>, and Amazon product-link <code>tag</code> are scoped to their platforms.</li>
+                </ul>
+            </section>
+
+            <section id="signed-urls" aria-labelledby="signed-urls-title">
+                <h2 id="signed-urls-title">Signed URLs</h2>
+                <p>When the cleaner detects a signature marker, it preserves that URL and any redirect data it contains byte for byte. <code>protected_urls</code> lists the nesting depth and detected signature parameter names. <code>retained</code> lists recognized trackers left in place with their category, depth, and reason. <code>signed_url</code> means the tracker is in a signed URL. <code>signed_ancestor</code> means editing the nested URL could change a signed parent. These trackers do not count as removals.</p>
+            </section>
+
+            <nav class="docs-prev-next" aria-label="More">
+                <a href="https://developers.disc-tools.de/changelog/"><small>Previous</small>← API Changelog</a>
+                <a class="docs-next" href="https://developers.disc-tools.de/portal/api-tokens/"><small>Next</small>Get your API key →</a>
+            </nav>
+        </main>
+
+        <aside class="docs-toc">
+            <nav aria-label="On this page">
+                <h2>On this page</h2>
+                <ul>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#quickstart">Quickstart</a></li>
+                    <li><a href="#authentication">Authentication</a></li>
+                    <li><a href="#link-cleaner">Link Cleaner</a></li>
+                    <li><a href="#link-cleaner-batch">Batch Link Cleaner</a></li>
+                    <li><a href="#discord-timestamp">Discord Timestamp</a></li>
+                    <li><a href="#api-status">API Status</a></li>
+                    <li><a href="#errors">Errors</a></li>
+                    <li><a href="#rate-limits">Rate limits</a></li>
+                    <li><a href="#tracking-rules">Tracking rules</a></li>
+                    <li><a href="#signed-urls">Signed URLs</a></li>
+                </ul>
+            </nav>
+        </aside>
+    </div>
+
+    <footer class="docs-footer">
+        <div class="docs-footer-row">
+            <span>Disc-Tools Developers · Not affiliated with Discord Inc.</span>
+            <nav aria-label="Footer">
+                <a href="https://disc-tools.de/">Main site</a>
+                <a href="https://developers.disc-tools.de/portal/">Portal</a>
+                <a href="https://developers.disc-tools.de/changelog/">Changelog</a>
+                <a href="https://developers.disc-tools.de/status/">Status</a>
+                <a href="https://developers.disc-tools.de/legal/imprint/">Imprint</a>
+                <a href="https://developers.disc-tools.de/legal/privacy-policy/">Privacy</a>
+                <a href="https://developers.disc-tools.de/legal/terms-of-service/">Terms</a>
+            </nav>
+        </div>
+    </footer>
+    <script defer src="/static/assets/code-examples.js?v=1"></script>
+    <script defer src="/static/assets/docs.js?v=4"></script>
+</body>
+</html>

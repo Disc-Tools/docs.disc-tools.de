@@ -211,3 +211,34 @@ small,.small{font-size:max(12px,.75rem)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Footer wordmark — matches main disc-tools.de (bright blurple gradient, bottom-cropped, no glow) */
+.docs-footer:has(.footer-wordmark) { overflow: hidden; }
+.footer-wordmark {
+    position: relative;
+    overflow: hidden;
+    margin-top: calc(clamp(-48px, -3vw, -20px) - clamp(20px, 5.6vw, 102px));
+    pointer-events: none;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+}
+.footer-wordmark span {
+    position: relative;
+    display: block;
+    flex: 0 0 auto;
+    width: max-content;
+    text-align: center;
+    transform: translateY(0.33em);
+    font-family: Onest, system-ui, sans-serif;
+    font-size: clamp(64px, 17.5vw, 320px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    color: rgba(140, 150, 255, 0.85);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(189, 194, 255, 0.88) 42%, rgba(130, 140, 255, 0.38));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
